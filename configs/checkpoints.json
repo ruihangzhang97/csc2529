@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "checkpoints": [
+    {
+      "filename": "teacher_14b_lora.safetensors",
+      "role": "14B teacher LoRA for teacher inference and DMD supervision",
+      "sha256": "10c35ca9e7b066c072cab97f25499989f882bb436aa116115624e4741831b051",
+      "kind": "lora",
+      "tensor_count": 800,
+      "size_bytes": 613510320,
+      "dtypes": [
+        "BF16"
+      ]
+    },
+    {
+      "filename": "student_finetune_1.3b_lora.safetensors",
+      "role": "1.3B LoRA initialization for DMD training",
+      "sha256": "a9f518812253f6bba6e20aca6b76060eb6895c59a76113b117974c187e9d0a89",
+      "kind": "lora",
+      "tensor_count": 600,
+      "size_bytes": 175050488,
+      "dtypes": [
+        "BF16"
+      ]
+    },
+    {
+      "filename": "student_dmd_1.3b.safetensors",
+      "role": "Full distilled 1.3B DiT for four-step inference",
+      "sha256": "229f59d2d54ac95bed706b1b3dbcb9366c1aaf0a5b88a10c8b2d35467ec8759d",
+      "kind": "full",
+      "tensor_count": 825,
+      "size_bytes": 2838077304,
+      "dtypes": [
+        "BF16"
+      ]
+    }
+  ]
+}

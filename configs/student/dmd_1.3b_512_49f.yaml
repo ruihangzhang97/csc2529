@@ -1,0 +1,37 @@
+latent_cache_dir: data/latents/512.latents.49f
+num_val: 100
+max_latent_frames: 13
+num_partial_frames_choices: "1,4"
+
+wan_root: models/Wan-AI
+teacher_model: Wan2.1-T2V-14B
+student_model: Wan2.1-T2V-1.3B
+teacher_lora: models/checkpoints/teacher_14b_lora.safetensors
+student_lora: models/checkpoints/student_finetune_1.3b_lora.safetensors
+# Optional full-DiT checkpoint for continuing distillation; null starts fresh.
+student_init: null
+prompt: "Many small soft glowing colored blobs moving against a pure black background. The blobs come in groups of four; each group has its own saturated color and marks the four corners of a small rigid tetrahedron attached to the surface it is tracking. Every group keeps its color for the entire video. Round soft-edged blobs, no lines, no texture, no extra objects, static camera, high contrast."
+
+noise_offset: 500
+teacher_cfg: 1.0
+shift: 5.0
+grid_steps: 50
+student_steps: 4
+
+learning_rate: 2.0e-6
+fake_learning_rate: 2.0e-6
+max_steps: 10000   # 10k steps, as in the report
+grad_clip: 1.0
+fake_lora_rank: 64
+fake_lora_target_modules: "q,k,v,o,ffn.0,ffn.2"
+fake_updates_per_gen: 5
+fake_warmup_steps: 500
+dmd_sigma_min: 0.02
+dmd_sigma_max: 0.98
+gt_loss_weight: 0.25
+
+output_path: outputs/checkpoints/1029.dmd.14b112k_to_1.3b.49f.cond1or13.from1f6k
+log_every: 10
+vis_every: 500
+save_every: 1000
+num_vis_samples: 4

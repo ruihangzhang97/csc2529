@@ -1,0 +1,2 @@
+# Only the evaluator and synthetic smoke test; no CUDA/model downloads needed.
+numpy>=1.24,<3
